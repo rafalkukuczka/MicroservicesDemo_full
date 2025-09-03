@@ -1,0 +1,101 @@
+version: '3.9'
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  productservice:
+    build:
+      context: ./product-service
+      dockerfile: Dockerfile
+    container_name: productservice
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__ProductsDb=Host=productdb;Database=products;Username=postgres;Password=postgres
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      - productdb
+      - rabbitmq
+
+  productdb:
+    image: postgres:15
+    container_name: product_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: products
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_product:/var/lib/postgresql/data
+
+  orderservice:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    container_name: orderservice
+    ports:
+      - "5002:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__OrdersDb=Host=orderdb;Database=orders;Username=postgres;Password=postgres
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      - orderdb
+      - productservice
+      - rabbitmq
+
+  orderdb:
+    image: postgres:15
+    container_name: order_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: orders
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_order:/var/lib/postgresql/data
+
+  reportservice:
+    build:
+      context: ./report-service
+      dockerfile: Dockerfile
+    container_name: reportservice
+    ports:
+      - "5003:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__ReportDb=Host=reportdb;Database=reports;Username=postgres;Password=postgres
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      - reportdb
+      - rabbitmq
+
+  reportdb:
+    image: postgres:15
+    container_name: report_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: reports
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata_report:/var/lib/postgresql/data
+
+volumes:
+  pgdata_product:
+  pgdata_order:
+  pgdata_report:
