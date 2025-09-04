@@ -12,7 +12,8 @@ builder.Services.AddDbContext<ReportDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("ReportDb")));
 
 string rabbitHost = builder.Configuration["RabbitMQ:Host"] ?? "localhost";
-builder.Services.AddHostedService(sp => new ReportListener(rabbitHost));
+//builder.Services.AddHostedService(sp => new ReportListener(rabbitHost));
+builder.Services.AddHostedService<ReportListener>();
 
 var app = builder.Build();
 
