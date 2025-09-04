@@ -5,14 +5,17 @@ VisualStudioVersion = 17.14.36212.18
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
 	ProjectSection(SolutionItems) = preProject
-		docker-compose.yml = docker-compose.yml
+		docker-compose.override.yml = docker-compose.override.yml
+		README.md = README.md
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderService", "C:\Users\rafal\Downloads\MicroservicesDemo_full\order-service\OrderService.csproj", "{BCCD26AF-BA2D-8BA5-82F1-4D54418DB826}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReportService", "report-service\ReportService.csproj", "{4B495139-20E7-2D0C-8961-17389E3AACCD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductService", "C:\Users\rafal\Downloads\MicroservicesDemo_full\product-service\ProductService.csproj", "{A4998544-42E8-E8AD-7C08-C74A5A2765F2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderService", "order-service\OrderService.csproj", "{AD7B8F9F-4516-5969-AE78-8ACE91E0C32E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReportService", "C:\Users\rafal\Downloads\MicroservicesDemo_full\report-service\ReportService.csproj", "{418D7FFD-AFF8-7FBF-95B7-6A14D6902442}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductService", "product-service\ProductService.csproj", "{76D894D8-C6E8-1948-9C0A-4FE489EF0B7F}"
+EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{81DDED9D-158B-E303-5F62-77A2896D2A5A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,18 +23,22 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{BCCD26AF-BA2D-8BA5-82F1-4D54418DB826}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BCCD26AF-BA2D-8BA5-82F1-4D54418DB826}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BCCD26AF-BA2D-8BA5-82F1-4D54418DB826}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BCCD26AF-BA2D-8BA5-82F1-4D54418DB826}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A4998544-42E8-E8AD-7C08-C74A5A2765F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A4998544-42E8-E8AD-7C08-C74A5A2765F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A4998544-42E8-E8AD-7C08-C74A5A2765F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A4998544-42E8-E8AD-7C08-C74A5A2765F2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{418D7FFD-AFF8-7FBF-95B7-6A14D6902442}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{418D7FFD-AFF8-7FBF-95B7-6A14D6902442}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{418D7FFD-AFF8-7FBF-95B7-6A14D6902442}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{418D7FFD-AFF8-7FBF-95B7-6A14D6902442}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B495139-20E7-2D0C-8961-17389E3AACCD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B495139-20E7-2D0C-8961-17389E3AACCD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B495139-20E7-2D0C-8961-17389E3AACCD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B495139-20E7-2D0C-8961-17389E3AACCD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD7B8F9F-4516-5969-AE78-8ACE91E0C32E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD7B8F9F-4516-5969-AE78-8ACE91E0C32E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD7B8F9F-4516-5969-AE78-8ACE91E0C32E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD7B8F9F-4516-5969-AE78-8ACE91E0C32E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{76D894D8-C6E8-1948-9C0A-4FE489EF0B7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{76D894D8-C6E8-1948-9C0A-4FE489EF0B7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{76D894D8-C6E8-1948-9C0A-4FE489EF0B7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{76D894D8-C6E8-1948-9C0A-4FE489EF0B7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
